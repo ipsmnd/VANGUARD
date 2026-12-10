@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VANGUARD – Meet the Team</title>
+<meta name="claude:search" content="Animated, mobile-responsive superhero team website called Vanguard with an original cast of eight heroes. Browse a hero spotlight, a HUD-framed team grid, a swipeable gallery, a mission trailer player, wallpaper picker and a fan quiz. Dark space-neon look, similar to a comic-movie fan site.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="90" tabindex="-1">
+
+<div id="preloader"><div class="pl-ring"></div><span>LOADING VANGUARD</span></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div id="cursorGlow" aria-hidden="true"></div>
+<div id="scrollBar" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand brand" href="#home"><span class="brand-box">V</span>ANGUARD</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#spotlight">Heroes</a></li>
+        <li class="nav-item"><a class="nav-link" href="#team">Team</a></li>
+        <li class="nav-item"><a class="nav-link" href="#world">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="#briefing">Briefing</a></li>
+        <li class="nav-item"><a class="nav-link" href="#wallpapers">Wallpapers</a></li>
+      </ul>
+      <button class="btn btn-vg btn-sm" data-bs-toggle="modal" data-bs-target="#quizModal">Are you a fan?</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="home" class="hero">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6 order-2 order-lg-1 text-center text-lg-start">
+        <p class="eyebrow reveal">An original hero universe</p>
+        <h1 class="hero-title reveal" data-delay="100"><span data-text="VANGUARD">VANGUARD</span></h1>
+        <p class="hero-typed reveal" data-delay="200"><span id="typed"></span><i class="caret"></i></p>
+        <p class="lead-text reveal" data-delay="300">Eight heroes. One line that never breaks. Explore the team, read their files, and pick your favourite wallpaper.</p>
+        <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start reveal" data-delay="400">
+          <a href="#team" class="btn btn-vg btn-lg">Meet the team</a>
+          <button class="btn btn-outline-vg btn-lg" data-bs-toggle="modal" data-bs-target="#quizModal">Take the quiz</button>
+        </div>
+      </div>
+      <div class="col-lg-6 order-1 order-lg-2">
+        <div class="hero-stage" id="heroStage" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+  <a href="#spotlight" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+</header>
+
+<!-- COUNTERS -->
+<section class="stats-strip">
+  <div class="container">
+    <div class="row text-center g-4">
+      <div class="col-6 col-md-3 reveal"><div class="stat-num" data-count="8">0</div><div class="stat-lbl">Heroes</div></div>
+      <div class="col-6 col-md-3 reveal" data-delay="100"><div class="stat-num" data-count="142">0</div><div class="stat-lbl">Missions</div></div>
+      <div class="col-6 col-md-3 reveal" data-delay="200"><div class="stat-num" data-count="27">0</div><div class="stat-lbl">Worlds saved</div></div>
+      <div class="col-6 col-md-3 reveal" data-delay="300"><div class="stat-num" data-count="99" data-suffix="%">0</div><div class="stat-lbl">Team loyalty</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPOTLIGHT -->
+<section id="spotlight" class="section">
+  <div class="container">
+    <div class="section-head reveal"><span>01</span><h2>Hero spotlight</h2></div>
+    <div class="spot" id="spot">
+      <div class="spot-list" id="spotList" role="tablist" aria-label="Choose a hero"></div>
+      <div class="spot-main">
+        <div class="spot-text" id="spotText"></div>
+        <div class="spot-art" id="spotArt"></div>
+        <div class="spot-vert" id="spotVert" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="section">
+  <div class="container">
+    <div class="section-head center reveal"><h2>Our team</h2></div>
+    <div class="row g-3 g-md-4" id="teamGrid"></div>
+    <p class="text-center small-note reveal">Tap or click a hero to open their file.</p>
+  </div>
+</section>
+
+<!-- WORLD / CAROUSEL -->
+<section id="world" class="section world">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
+      <div class="reveal">
+        <p class="eyebrow">Go strong</p>
+        <h2 class="big-h">The world of <span class="grad">Vanguard</span></h2>
+      </div>
+      <div class="car-ctl reveal">
+        <button class="car-btn" id="carPrev" aria-label="Previous">&#8592;</button>
+        <button class="car-btn" id="carNext" aria-label="Next">&#8594;</button>
+      </div>
+    </div>
+    <div class="car" id="carousel" tabindex="0" aria-label="Hero gallery, use arrow keys"></div>
+  </div>
+</section>
+
+<!-- BRIEFING / PLAYER -->
+<section id="briefing" class="section">
+  <div class="container">
+    <div class="section-head reveal"><span>02</span><h2>Mission briefing</h2></div>
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-8 reveal">
+        <div class="player" id="player">
+          <div class="player-art" id="playerArt"></div>
+          <div class="player-top"><span class="tag">DEMO PLAYER</span><span class="tag alt">Teaser &middot; 2:12:45</span></div>
+          <button class="play-big" id="playBig" aria-label="Play"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+          <div class="player-bar">
+            <span id="tNow">0:00</span>
+            <div class="track" id="track"><i id="trackFill"></i><b id="trackKnob"></b></div>
+            <span>2:12</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 reveal" data-delay="150">
+        <div class="brief-card h-100">
+          <h3>Operation: Last Light</h3>
+          <p>A signal from beyond the rim wakes a sleeping weapon. The Vanguard has three days to find it before something else does.</p>
+          <ul class="chips"><li>Action</li><li>Sci-fi</li><li>Adventure</li><li>2h 12m</li></ul>
+          <div class="rate" aria-label="Rated 4 out of 5"><span class="on">&#9733;</span><span class="on">&#9733;</span><span class="on">&#9733;</span><span class="on">&#9733;</span><span>&#9733;</span></div>
+          <button class="btn btn-vg w-100 mt-3" id="playBtn2">Play teaser</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WALLPAPERS -->
+<section id="wallpapers" class="section">
+  <div class="container">
+    <div class="section-head reveal"><span>03</span><h2>Choose your wallpaper</h2></div>
+    <p class="lead-text reveal">Pick a hero. The preview and the whole site accent colour switch to match.</p>
+    <div class="swatches reveal" id="swatches" role="radiogroup" aria-label="Wallpaper hero"></div>
+    <div class="row align-items-center g-4 mt-2">
+      <div class="col-lg-7 reveal"><div class="monitor"><div class="screen" id="wpDesk"></div><div class="stand"></div></div></div>
+      <div class="col-lg-5 reveal" data-delay="150"><div class="phone"><div class="notch"></div><div class="screen" id="wpPhone"><div class="clock" id="clock">18:05</div><div class="swipe">swipe up</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container text-center">
+    <div class="brand mb-2"><span class="brand-box">V</span>ANGUARD</div>
+    <p class="mb-1">An original fan-site concept. All characters and artwork shown are invented placeholders.</p>
+    <p class="mb-0 muted">Replace the generated art with your own images in <code>js/main.js</code>.</p>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="Back to top">&#8593;</button>
+
+<!-- HERO MODAL -->
+<div class="modal fade" id="heroModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg modal-fullscreen-sm-down">
+    <div class="modal-content vg-modal">
+      <button type="button" class="btn-close btn-close-white m-3 position-absolute end-0 top-0" style="z-index:5" data-bs-dismiss="modal" aria-label="Close"></button>
+      <div class="row g-0">
+        <div class="col-md-5"><div class="modal-art" id="mArt"></div></div>
+        <div class="col-md-7"><div class="p-4 p-md-5" id="mBody"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ MODAL -->
+<div class="modal fade" id="quizModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content vg-modal p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="m-0 fs-4">Are you a Vanguard fan?</h3>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div id="quizBody"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
