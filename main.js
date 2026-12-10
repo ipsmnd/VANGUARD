@@ -290,7 +290,5 @@
     // close mobile menu after choosing a link
     $('#navMenu .nav-link').on('click', function () { var c = bootstrap.Collapse.getInstance('#navMenu'); if (c) c.hide(); });
 
-    $(window).on('load', function () { setTimeout(function () { $('#preloader').addClass('done'); }, 350); });
-    setTimeout(function () { $('#preloader').addClass('done'); }, 2500);
   });
 })(jQuery);
